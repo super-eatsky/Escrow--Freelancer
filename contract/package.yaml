@@ -1,0 +1,36 @@
+name: escrow-contract
+version: 0.1.0.0
+description: Freelancer Escrow Smart Contract on Cardano
+license: MIT
+author: Freelancer Team
+maintainer: team@freelancer.com
+
+dependencies:
+- base
+- aeson
+- bytestring ^>= 0.11
+- text ^>= 2.0
+- time ^>= 1.12
+
+library:
+  source-dirs: src
+  exposed-modules:
+    - Escrow
+    - Escrow.OffChain
+    - Escrow.Types
+
+executables:
+  escrow-contract:
+    main: Main.hs
+    source-dirs: app
+    dependencies:
+      - escrow-contract
+
+tests:
+  escrow-tests:
+    main: Spec.hs
+    source-dirs: test
+    dependencies:
+      - escrow-contract
+      - tasty
+      - tasty-hunit

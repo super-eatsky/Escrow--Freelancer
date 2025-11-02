@@ -1,0 +1,30 @@
+repository iog
+  url: https://input-output-hk.github.io/cardano-haskell-packages
+  secure: True
+
+packages: .
+
+constraints:
+  plutus-tx >= 1.0,
+  plutus-ledger-api >= 1.0,
+  aeson >= 2.0,
+  bytestring >= 0.10,
+  containers >= 0.6,
+  serialise >= 0.2,
+  text >= 1.2,
+  time >= 1.9,
+  tasty >= 1.4,
+  tasty-hunit >= 0.10,
+  tasty-quickcheck >= 0.10,
+  QuickCheck >= 2.14
+
+build-summary: dist-newstyle/build-summary.json
+build-log:     dist-newstyle/build.log
+
+documentation: true
+doc-index-file: dist-newstyle/doc/html/escrow-contract/index.html
+
+verbose: normal
+
+allow-newer: true
+allow-older: true

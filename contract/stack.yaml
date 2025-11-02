@@ -1,0 +1,13 @@
+resolver: lts-20.26
+
+packages:
+- .
+
+extra-deps:
+- plutus-tx-1.0.0.0
+- plutus-ledger-api-1.0.0.0
+- plutus-contract-1.0.0.0
+- plutus-ledger-constraints-1.0.0.0
+
+nix:
+  enable: false
