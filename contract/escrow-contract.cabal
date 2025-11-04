@@ -1,0 +1,140 @@
+cabal-version:      3.0
+name:               escrow-contract
+version:            0.1.0.0
+description:        Complete Plutus Smart Contract for Freelancer Escrow - Dependency Resolved
+homepage:           https://github.com/Wolfderoeden/Freelancer-Escrow
+bug-reports:        https://github.com/Wolfderoeden/Freelancer-Escrow/issues
+license:            MIT
+license-file:       LICENSE
+author:             Wolfderoeden
+maintainer:         wolfderoeden@gmail.com
+copyright:          2025 Wolfderoeden
+category:           Blockchain
+build-type:         Simple
+extra-source-files: README.md, CHANGELOG.md
+
+-- Complete Plutus Samart Contract Package - Dependency Resolved
+library
+    exposed-modules:
+        Escrow
+        Escrow.Validator
+        Escrow.Types
+
+    other-modules:
+        Escrow.Validator.Core
+        Escrow.Validator.Release
+        Escrow.Validator.Refund
+        Escrow.Types.Datum
+        Escrow.Types.Action
+        Escrow.Types.Config
+        Escrow.Utils.Fees
+        Escrow.Utils.Validation
+
+    -- Language extensions for Plutus development
+    default-language: Haskell2010
+    other-extensions:
+        NoImplicitPrelude,
+        OverloadedStrings,
+        TemplateHaskell,
+        DataKinds,
+        DeriveGeneric,
+        DeriveAnyClass,
+        TypeApplications,
+        ScopedTypeVariables,
+        MultiParamTypeClasses,
+        FlexibleInstances,
+        FlexibleContexts
+
+    -- Essential Plutus dependencies - minimal set
+    build-depends:
+        -- Core Plutus packages
+        plutus-tx,
+        plutus-tx-plugin,
+        plutus-ledger-api,
+        
+        -- Standard Haskell packages
+        base,
+        aeson,
+        bytestring,
+        text,
+        containers,
+        time,
+        serialise,
+        
+        -- Testing packages
+        tasty,
+        tasty-hunit,
+        tasty-quickcheck,
+        QuickCheck
+
+    -- Directories containing source files
+    hs-source-dirs:   src
+
+-- Main executable for compiling and testing the contract
+executable escrow-contract
+    main-is:          Main.hs
+    other-modules:    Paths_escrow_contract
+
+    -- Language extensions
+    default-language: Haskell2010
+    other-extensions:
+        NoImplicitPrelude,
+        OverloadedStrings,
+        TemplateHaskell,
+        DataKinds,
+        DeriveGeneric,
+        DeriveAnyClass
+
+    -- Dependencies for the executable
+    build-depends:
+        base,
+        escrow-contract,
+        plutus-tx,
+        plutus-tx-plugin,
+        plutus-ledger-api,
+        aeson,
+        aeson-pretty,
+        bytestring,
+        text,
+        containers,
+        time,
+        serialise,
+
+    -- Directories containing source files
+    hs-source-dirs:   app
+
+-- Test suite for the complete Plutus contract
+test-suite escrow-contract-tests
+    type:             exitcode-stdio-1.0
+    main-is:          Spec.hs
+    -- No other test modules currently
+
+    -- Language extensions
+    default-language: Haskell2010
+    other-extensions:
+        NoImplicitPrelude,
+        OverloadedStrings,
+        TemplateHaskell,
+        DataKinds,
+        DeriveGeneric,
+        DeriveAnyClass
+
+    -- Test dependencies
+    build-depends:
+        base,
+        escrow-contract,
+        plutus-tx,
+        plutus-ledger-api,
+        aeson,
+        bytestring,
+        text,
+        containers,
+        time,
+        serialise,
+        tasty,
+        tasty-hunit,
+        tasty-quickcheck,
+        QuickCheck,
+
+    -- Directories containing test files
+    hs-source-dirs:   test
